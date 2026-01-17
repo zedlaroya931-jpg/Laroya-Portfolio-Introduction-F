@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | Laroya Zendric C.</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --card: #ffffff;
+      --accent: #0f766e;
+      --shadow: 0 10px 30px rgba(17, 24, 39, 0.08);
+      --radius: 14px;
+      --danger: #b91c1c;
+      --success: #0f766e;
+      --focus: rgba(15, 118, 110, 0.25);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(980px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--line);
+      padding: 32px 0 18px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-family: "Fraunces", serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: clamp(28px, 4vw, 42px);
+    }
+    header p {
+      margin: 10px auto 0;
+      max-width: 56ch;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    nav {
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+    nav ul {
+      list-style: none;
+      padding: 12px 0;
+      margin: 0;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
+    nav a:hover {
+      background: rgba(15, 118, 110, 0.08);
+      color: var(--accent);
+    }
+    nav a[aria-current="page"] {
+      background: var(--accent);
+      color: white;
+      pointer-events: none;
+    }
+    nav a:active { transform: translateY(1px); }
+
+    main {
+      padding: 26px 0 44px;
+      max-width: 760px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 1px 0 rgba(17, 24, 39, 0.03);
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+
+    .box h2 {
+      margin: 0 0 12px;
+      font-family: "Fraunces", serif;
+      font-size: 22px;
+      letter-spacing: -0.01em;
+      color: var(--accent);
+    }
+    .hint {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* Form */
+    form {
+      display: grid;
+      gap: 12px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .field {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      outline: none;
+      transition: border-color .15s ease, box-shadow .15s ease, transform .05s ease;
+      width: 100%;
+    }
+    .field::placeholder { color: #9ca3af; font-weight: 500; }
+    .field:focus {
+      border-color: rgba(15, 118, 110, 0.6);
+      box-shadow: 0 0 0 4px var(--focus);
+    }
+    textarea.field {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 4px;
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease, color .15s ease, border-color .15s ease;
+      user-select: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(15,118,110,.18);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 26px rgba(15,118,110,.22); }
+    .btn-primary:active { transform: translateY(0px); box-shadow: 0 8px 18px rgba(15,118,110,.18); }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--line);
+      color: var(--text);
+    }
+    .btn-ghost:hover { border-color: rgba(15,118,110,.35); background: rgba(15,118,110,.06); color: var(--accent); }
+    .btn-ghost:active { transform: translateY(1px); }
+
+    .status {
+      display: none;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    .status.ok {
+      display: block;
+      border-color: rgba(15,118,110,.25);
+      background: rgba(15,118,110,.08);
+      color: var(--success);
+    }
+    .status.err {
+      display: block;
+      border-color: rgba(185,28,28,.25);
+      background: rgba(185,28,28,.06);
+      color: var(--danger);
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 22px 0;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 12px;
+      background: linear-gradient(180deg, rgba(15,118,110,.05), rgba(15,118,110,0));
+      margin-bottom: 12px;
+    }
+    .chip .k {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 6px;
+    }
+    .chip .v {
+      margin: 0;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .chip a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 800;
+    }
+    .chip a:hover { text-decoration: underline; }
+  </style>
+</head>
+
+<body>
+  <header class="container">
+    <h1>Contact Me</h1>
+    <p>Send a message anytime—I'll get back to you as soon as I can.</p>
+  </header>
+
+  <nav aria-label="Primary" class="container">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="lessons.html">Lessons</a></li>
+      <li><a href="contact.html" aria-current="page">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <section class="box" aria-labelledby="contact-title">
+      <h2 id="contact-title">Let’s talk</h2>
+      <p class="hint">Fill out the form and it will open your email app with the message pre-written.</p>
+
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+
+      <form id="contactForm" novalidate>
+        <label for="name">Name</label>
+        <input class="field" id="name" name="name" type="text" placeholder="Your name" autocomplete="name" required />
+
+        <label for="email">Email</label>
+        <input class="field" id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+
+        <label for="message">Message</label>
+        <textarea class="field" id="message" name="message" placeholder="Write your message..." required></textarea>
+
+        <div class="actions">
+          <button class="btn btn-primary" type="submit">Send Message</button>
+          <button class="btn btn-ghost" type="reset">Clear</button>
+        </div>
+      </form>
+
+      <aside aria-label="Direct contact details" style="margin-top: 24px;">
+        <div class="chip">
+          <p class="k">Email</p>
+          <p class="v">
+            <a href="mailto:zedlaroya931@gmail.com">zedlaroya931@gmail.com</a>
+          </p>
+        </div>
+
+        <div class="chip">
+          <p class="k">Contact Number</p>
+          <p class="v">
+            <a href="tel:+639504355908">09504355908</a>
+          </p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="container">
+    © <span id="year"></span> Laroya Zendric C.
+  </footer>
+
+  <script>
+    const TO_EMAIL = "zedlaroya931@gmail.com";
+
+    const form = document.getElementById("contactForm");
+    const statusEl = document.getElementById("status");
+    const yearEl = document.getElementById("year");
+    yearEl.textContent = new Date().getFullYear();
+
+    function setStatus(type, msg) {
+      statusEl.className = "status " + (type === "ok" ? "ok" : "err");
+      statusEl.textContent = msg;
+    }
+
+    function clearStatus() {
+      statusEl.className = "status";
+      statusEl.textContent = "";
+    }
+
+    function isValidEmail(v) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v).trim());
+    }
+
+    form.addEventListener("reset", () => {
+      clearStatus();
+      setTimeout(() => document.getElementById("name").focus(), 0);
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      clearStatus();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      if (!name || !email || !message) {
+        setStatus("err", "Please complete all required fields (Name, Email, Message).");
+        return;
+      }
+      if (!isValidEmail(email)) {
+        setStatus("err", "Please enter a valid email address.");
+        return;
+      }
+
+      const bodyLines = [
+        `Name: ${name}`,
+        `Email: ${email}`,
+        "",
+        message
+      ];
+
+      const mailto = `mailto:${encodeURIComponent(TO_EMAIL)}?subject=${encodeURIComponent("Contact Form Message")}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
+
+      setStatus("ok", "Opening your email app… If it doesn’t open, copy the email on the right.");
+      window.location.href = mailto;
+    });
+  </script>
+</body>
+</html>
